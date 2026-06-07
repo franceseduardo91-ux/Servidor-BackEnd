@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-its-red: #ef4444;
+  --color-its-pink: #ec4899;
+  --color-its-neon: #f43f5e;
+  --color-its-darker: #0c0a09;
+  --color-its-chatgpt: #0b0d0e;
+}
+
+/* Custom UI Tweaks and Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f43f5e;
+}
+
+/* Custom terminal flicker and PWA container simulator styles */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(244, 63, 94, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(244, 63, 94, 0.25);
+  }
+}
+
+.glow-box {
+  animation: pulseGlow 4s infinite;
+}
+
+/* Code block highlight overrides */
+pre {
+  background: #040405 !important;
+}

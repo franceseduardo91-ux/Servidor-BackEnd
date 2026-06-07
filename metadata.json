@@ -1,0 +1,6 @@
+{
+  "name": "ITS ENGINE AI STUDIOS",
+  "description": "Uma plataforma de IA irrestrita para compilar aplicativos WebPWAs, servidores online/offline interativos e feedback social.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

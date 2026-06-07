@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable global helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(email) {
+      return isSignedIn() && request.auth.token.email == email;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // Users Collection rules
+    match /users/{email} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(email);
+    }
+
+    // Projects Collection rules
+    match /projects/{projectId} {
+      allow read: if true; // Everyone can view showroom projects
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || 
+        resource.data.userEmail == request.auth.token.email ||
+        request.resource.data.likesCount == resource.data.likesCount + 1 ||
+        request.resource.data.likesCount == resource.data.likesCount - 1
+      );
+    }
+  }
+}

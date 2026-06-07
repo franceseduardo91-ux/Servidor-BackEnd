@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with credits and VIP status",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Email address of the user" },
+        "name": { "type": "string", "description": "Display name" },
+        "picture": { "type": "string", "description": "Profile picture URL" },
+        "credits": { "type": "integer", "description": "Current credits" },
+        "lastRegeneration": { "type": "string", "description": "ISO timestamp of last credit regen" },
+        "vipActivated": { "type": "boolean", "description": "Whether VIP is active" },
+        "vipExpires": { "type": "string", "description": "ISO timestamp when VIP expirers" },
+        "vipCodeUsed": { "type": "string", "description": "VIP code redeemed" },
+        "createdAt": { "type": "string", "description": "Account creation timestamp" }
+      },
+      "required": ["email", "credits", "vipActivated", "createdAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A generated WebPWA with code sandbox files and user interactions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Project ID identifier" },
+        "title": { "type": "string", "description": "Title of the app" },
+        "description": { "type": "string", "description": "Description of the app" },
+        "prompt": { "type": "string", "description": "Prompt used to compile the app" },
+        "files": { "type": "object", "description": "Map of filename to code string content" },
+        "userId": { "type": "string", "description": "Owner identifier (email)" },
+        "userName": { "type": "string", "description": "Owner display name" },
+        "userEmail": { "type": "string", "description": "Owner email" },
+        "published": { "type": "boolean", "description": "Whether published on showroom" },
+        "publishedAt": { "type": "string", "description": "ISO timestamp description" },
+        "createdAt": { "type": "string", "description": "ISO timestamp description" },
+        "likesCount": { "type": "integer", "description": "Total count of likes" },
+        "likedBy": { "type": "array", "description": "Array of user emails who liked this" }
+      },
+      "required": ["id", "title", "files", "userId", "userEmail", "published", "createdAt", "likesCount"]
+    }
+  },
+  "firestore": {
+    "users/{email}": {
+      "schema": "User",
+      "description": "Collection of register user profiles"
+    },
+    "projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collection of compiled and published web PWAs"
+    }
+  }
+}
